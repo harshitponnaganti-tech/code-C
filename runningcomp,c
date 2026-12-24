@@ -1,0 +1,32 @@
+#include <stdio.h>
+
+int main(void) {
+    int t;
+    if (scanf("%d", &t) != 1) {
+        return 0;
+    }
+
+    while (t--) {
+        int n;
+        scanf("%d", &n);
+
+        int a[n], b[n];
+        for (int i = 0; i < n; i++) {
+            scanf("%d", &a[i]);
+        }
+        for (int i = 0; i < n; i++) {
+            scanf("%d", &b[i]);
+        }
+
+        int happy_days = 0;
+        for (int i = 0; i < n; i++) {
+            if (b[i] <= 2 * a[i] && a[i] <= 2 * b[i]) {
+                happy_days++;
+            }
+        }
+
+        printf("%d\n", happy_days);
+    }
+
+    return 0;
+}
